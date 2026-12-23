@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -35,18 +36,21 @@ function App() {
   );
 
   return (
-    <Routes>
-      <Route path="/" element={portfolioElement} />
-      <Route
-        path="/game"
-        element={
-          <Suspense fallback={<div className="fixed inset-0 bg-[#1f242c]" />}>
-            <DroneGame onClose={() => navigate('/')} />
-          </Suspense>
-        }
-      />
-      <Route path="*" element={portfolioElement} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={portfolioElement} />
+        <Route
+          path="/game"
+          element={
+            <Suspense fallback={<div className="fixed inset-0 bg-[#1f242c]" />}>
+              <DroneGame onClose={() => navigate('/')} />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={portfolioElement} />
+      </Routes>
+      <Analytics />
+    </>
   );
 }
 

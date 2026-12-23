@@ -1,28 +1,52 @@
-import React from 'react';
+import { Suspense, lazy } from 'react';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Portfolio from './components/Portfolio';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
 import Marquee from './components/Marquee';
-// import CustomCursor from './components/CustomCursor';
+
+const About = lazy(() => import('./components/About'));
+const Experience = lazy(() => import('./components/Experience'));
+const Portfolio = lazy(() => import('./components/Portfolio'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+const DroneGame = lazy(() => import('./game/DroneGame'));
 
 function App() {
-  return (
+  const navigate = useNavigate();
+
+  const portfolioElement = (
     <div className="App">
       <Navbar />
-      {/* <CustomCursor isActive={true} /> */}
-      <Hero />
-      <Marquee/>
-      <About />
-      <Experience />
-      <Portfolio />
-      <Marquee/>
-      <Contact />
-      <Footer />
+      <main>
+        <Hero />
+        <Marquee />
+        <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
+          <About />
+          <Experience />
+          <Portfolio />
+          <Marquee />
+          <Contact />
+        </Suspense>
+      </main>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
+  );
+
+  return (
+    <Routes>
+      <Route path="/" element={portfolioElement} />
+      <Route
+        path="/game"
+        element={
+          <Suspense fallback={<div className="fixed inset-0 bg-[#1f242c]" />}>
+            <DroneGame onClose={() => navigate('/')} />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={portfolioElement} />
+    </Routes>
   );
 }
 

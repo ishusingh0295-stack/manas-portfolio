@@ -490,7 +490,9 @@ const TrustedCompanies = () => {
                   <div className="imgBox">
                     <img
                       src={company.image}
-                      alt={company.name}
+                      alt={`${company.name} project preview`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -499,6 +501,9 @@ const TrustedCompanies = () => {
                   <div className="icon">
                     <a
                       href={company.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${company.name} on GitHub`}
                       className="iconBox"
                       style={{ backgroundColor: company.iconColor }}
                     >

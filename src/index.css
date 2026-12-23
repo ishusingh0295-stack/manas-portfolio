@@ -1,12 +1,9 @@
+@import '@fontsource/oswald';
+@import '@fontsource/saira';
 @import "tailwindcss";
-
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
 
 /* Custom styles for the icon effects */
 /* Custom CSS for the corner effect */
-@import '@fontsource/oswald';
-@import '@fontsource/saira';
 
 .Oswald{
   font-family: 'Oswald';
@@ -69,4 +66,29 @@ h1, h2, h3, h4, h5, h6 {
   'wght' 400,
   'GRAD' 0,
   'opsz' 24;
+}
+
+@keyframes dev-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+dialog.dev-modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+dialog.dev-modal[open] .dev-draw-path {
+  stroke-dasharray: 1;
+  animation: dev-draw 1s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.dev-modal[open] .dev-draw-path {
+    animation: none;
+  }
 }

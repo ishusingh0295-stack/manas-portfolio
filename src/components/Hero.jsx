@@ -1,7 +1,6 @@
 "use client";
-import React from "react";
 import { motion } from "framer-motion";
-import { Facebook, Twitter, Instagram, Linkedin, Github } from "lucide-react";
+import { Instagram, Linkedin, Github } from "lucide-react";
 
 const Hero = () => {
   return (
@@ -14,7 +13,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block px-4 py-2 border border-gray-800 rounded-full text-base font-medium selct-none"
+            className="inline-block px-4 py-2 border border-gray-800 rounded-full text-base font-medium select-none"
           >
             Hello There!
           </motion.h2>
@@ -36,8 +35,12 @@ const Hero = () => {
           <div className="relative flex justify-center items-center sm:-mt-24 select-none">
             {/* Image */}
             <img
-              src="di.png"
-              alt="Jenny"
+              src="/di.png"
+              alt="Manvinder Singh Dhillon - IoT Developer and Drone Enthusiast"
+              width="549"
+              height="455"
+              fetchPriority="high"
+              decoding="async"
               className="relative z-10 rounded-lg max-h-[500px] object-cover w-full max-w-[500px] sm:max-w-none sm:w-auto"
             />
             <div className="absolute sm:w-110 w-110 h-55 top-15.5 sm:h-110 sm:top-46 bg-[#ff451b] sm:rounded-full rounded-t-full"></div>
@@ -64,22 +67,31 @@ const Hero = () => {
 
         {/* SOCIAL MEDIA RIGHT SIDE - Mobile: below content, Desktop: absolute right */}
         <div className="sm:mt-0 sm:absolute right-0 top-[65%] -translate-y-1/2 text-center sm:text-right w-full sm:w-auto px-4 sm:px-0">
-          <h5 className="text-lg font-bold text-gray-900">Follow Me</h5>
+          <h2 className="text-lg font-bold text-gray-900">Follow Me</h2>
           <div className="flex justify-center sm:justify-end mt-1 gap-3">
             <a
               href="https://github.com/manvinderdhillon5-arch"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
               className="text-white hover:text-[#ff451b] bg-black p-1.5 rounded-full transition-colors"
             >
               <Github size={20} />
             </a>
             <a
               href="https://www.linkedin.com/in/manvinder-singh-dhillon-337a75328/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
               className="text-white hover:text-[#ff451b] bg-black p-1.5 rounded-full transition-colors"
             >
               <Linkedin size={20} />
             </a>
             <a
               href="https://www.instagram.com/dhillxn_manas/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram profile"
               className="text-white hover:text-[#ff451b] bg-black p-1.5 rounded-full transition-colors"
             >
               <Instagram size={20} />

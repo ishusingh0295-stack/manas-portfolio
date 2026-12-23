@@ -5,8 +5,10 @@ import {
   Instagram,
   Linkedin,
   ArrowUpRight,
+  ArrowUp,
   Github,
 } from "lucide-react";
+import DeveloperPopup from "./DeveloperPopup";
 
 const Footer = () => {
   // Smooth scroll function for footer - TypeScript types removed
@@ -71,18 +73,27 @@ const Footer = () => {
             <div className="flex gap-3">
               <a
                 href="https://github.com/manvinderdhillon5-arch"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
                 className=" hover:text-[#fc441b] w-9 h-9 rounded-full flex items-center justify-center"
               >
                 <Github size={24} />
               </a>
               <a
                 href="https://www.instagram.com/dhillxn_manas/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram profile"
                 className=" hover:text-[#fc441b] w-9 h-9 rounded-full flex items-center justify-center"
               >
                 <Instagram size={24} />
               </a>
               <a
                 href="https://www.linkedin.com/in/manvinder-singh-dhillon-337a75328/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 className=" hover:text-[#fc441b] w-9 h-9 rounded-full flex items-center justify-center"
               >
                 <Linkedin size={24} />
@@ -95,8 +106,8 @@ const Footer = () => {
             <h3 className="text-[#fc441b] font-semibold mb-4">Navigation</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <a 
-                  href="#home" 
+                <a
+                  href="#home"
                   onClick={scrollToTop}
                   className="hover:text-white"
                 >
@@ -104,8 +115,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a 
-                  href="#About" 
+                <a
+                  href="#About"
                   onClick={(e) => handleScroll(e, "About")}
                   className="hover:text-white"
                 >
@@ -113,8 +124,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a 
-                  href="#Experience" 
+                <a
+                  href="#Experience"
                   onClick={(e) => handleScroll(e, "Experience")}
                   className="hover:text-white"
                 >
@@ -122,8 +133,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a 
-                  href="#Projects" 
+                <a
+                  href="#Projects"
                   onClick={(e) => handleScroll(e, "Projects")}
                   className="hover:text-white"
                 >
@@ -131,8 +142,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a 
-                  href="#Contact" 
+                <a
+                  href="#Contact"
                   onClick={(e) => handleScroll(e, "Contact")}
                   className="hover:text-white"
                 >
@@ -182,19 +193,16 @@ const Footer = () => {
             Copyright © 2025 <span className="text-[#fc441b]">Manvinder Singh Dhillon</span>. All
             Rights Reserved.
           </p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <a href="https://www.iotsolvez.xyz" className="hover:text-gray-400">
-              User Terms & Conditions
-            </a>
-            <a href="https://www.iotsolvez.xyz" className="hover:text-gray-400">
-              Privacy Policy
-            </a>
-            <a
-              href="https://my-portfolio-zeta-ruddy-57.vercel.app/"
-              className="hover:text-gray-400"
+          <div className="flex items-center gap-6 mt-4 md:mt-0">
+            <DeveloperPopup />
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="flex items-center gap-1.5 hover:text-gray-300 transition-colors cursor-pointer"
             >
-              Developer
-            </a>
+              Back to Top
+              <ArrowUp className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

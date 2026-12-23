@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -50,6 +51,7 @@ function App() {
         <Route path="*" element={portfolioElement} />
       </Routes>
       <Analytics />
+      <SpeedInsights />
     </>
   );
 }
